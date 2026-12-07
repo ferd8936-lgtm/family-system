@@ -8,16 +8,7 @@
     @font-face {
       font-family: 'NEXON Lv2 Gothic';
       src: url('./NexonLv2Gothic.ttf') format('truetype'),
-           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON%20Lv2%20Gothic%20OTF.woff') format('woff');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'NEXON Lv2 Gothic';
-      src: url('./NexonLv2Gothic.ttf') format('truetype'),
-           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON%20Lv2%20Gothic%20OTF%20Bold.woff') format('woff');
-      font-weight: 700;
+           url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON%20Lv2%20Gothic%20OTF.woff') format('woff');
       font-style: normal;
       font-display: swap;
     }
@@ -31,14 +22,15 @@
       --border: #D9E0E8;
       --text: #000000;
       --muted: #000000;
-      --primary-btn: #163A5F;
-      --primary-btn-hover: #0F2744;
+      --primary-btn: #B91C1C;
+      --primary-btn-hover: #991B1B;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: 'NEXON Lv2 Gothic', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
     }
 
     body {
@@ -179,8 +171,8 @@
     input[type="tel"],
     textarea {
       width: 100%;
-      font-family: inherit;
-      font-size: 18px;
+      font-family: 'NEXON Lv2 Gothic', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      font-size: 17px;
       color: var(--text);
       background: #FAFBFC;
       border: 1px solid var(--border);
@@ -256,12 +248,12 @@
       border-radius: 12px;
       background: var(--primary-btn);
       color: #FFFFFF;
-      font-family: inherit;
+      font-family: 'NEXON Lv2 Gothic', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
       font-size: 21px;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s, transform 0.05s;
-      box-shadow: 0 4px 12px rgba(15, 39, 68, 0.18);
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.22);
     }
 
     .btn-submit:hover:not(:disabled) {
@@ -395,11 +387,11 @@
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="name">담당자 성함 <span class="req">*</span></label>
+            <label for="name">담당자 <span class="req">*</span></label>
             <input type="text" id="name" name="name" placeholder="예: 홍길동 과장" maxlength="20" required />
           </div>
           <div class="field">
-            <label for="phone">회신받을 휴대폰 번호 <span class="req">*</span></label>
+            <label for="phone">휴대폰 번호 <span class="req">*</span></label>
             <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" maxlength="13" inputmode="numeric" required />
           </div>
         </div>
@@ -423,11 +415,11 @@
         </div>
         <div class="field">
           <label for="situation">현재 현장 상황 <span class="req">*</span></label>
-          <textarea id="situation" name="situation" placeholder="현장에서 확인된 설비 상태, 수신기·감지기 증상, 구조 변경 등 문제 상황을 적어주세요." required></textarea>
+          <textarea id="situation" name="situation" placeholder="최대한 자세히 작성" required></textarea>
         </div>
         <div class="field">
-          <label for="question">궁금한 점 (확인 요청 사항) <span class="req">*</span></label>
-          <textarea id="question" name="question" placeholder="법적 기준, 소급 적용 여부, 자체점검 지적 판정 등 확인이 필요한 핵심 질문을 적어주세요." required></textarea>
+          <label for="question">궁금한 점 <span class="req">*</span></label>
+          <textarea id="question" name="question" placeholder="확인하고 싶은 사항을 자세히 작성" required></textarea>
         </div>
       </section>
 
