@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>퍼드(FERD) 현장 기술지원 접수</title>
+  <style>
+    @font-face {
+      font-family: 'NEXON Lv2 Gothic';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON Lv2 Gothic OTF.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'NEXON Lv2 Gothic';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON Lv2 Gothic OTF Bold.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --navy: #0F2744;
+      --navy-dark: #0A1B30;
+      --accent: #C92A2A;
+      --bg: #F2F4F7;
+      --card: #FFFFFF;
+      --border: #D9E0E8;
+      --text: #1B2430;
+      --muted: #5A6778;
+      --primary-btn: #163A5F;
+      --primary-btn-hover: #0F2744;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'NEXON Lv2 Gothic', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, #1B3B63 100%);
+      color: #FFFFFF;
+      padding: 26px 20px 24px;
+      text-align: center;
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #D7E2EE;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 39, 68, 0.04);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #EEF2F6;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .tag-opt {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #EEF2F6;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: auto;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2B3645;
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #FAFBFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 39, 68, 0.08);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .helper {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .agree-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #F7F9FC;
+      border: 1px solid #E4EBF2;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .agree-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .agree-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .agree-text {
+      font-size: 12.5px;
+      color: #324052;
+      line-height: 1.5;
+    }
+
+    .agree-text strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary-btn);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.05s;
+      box-shadow: 0 4px 12px rgba(15, 39, 68, 0.18);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--primary-btn-hover);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-submit:disabled {
+      background: #8B9AA9;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .error-msg {
+      display: none;
+      background: #FFF0F0;
+      border: 1px solid #F5C2C7;
+      color: #B02A37;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 13px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* 완료 화면 */
+    .complete-card {
+      display: none;
+      text-align: center;
+      padding: 34px 20px;
+    }
+
+    .check-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #E7F5EE;
+      color: #198754;
+      font-size: 28px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .complete-card h2 {
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .complete-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .link-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-link {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      transition: background-color 0.15s;
+    }
+
+    .btn-link-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-link-secondary {
+      background: #EEF2F6;
+      color: var(--navy);
+      border: 1px solid #D5DEE8;
+    }
+
+    .btn-reset {
+      margin-top: 14px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #7B8794;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-badge">FERD 소방점검 현장 실무 지원</div>
+    <h1>퍼드(FERD) 현장 기술지원 접수</h1>
+    <p>법령·질의회신 기반 퍼드 소방 AI와 경력 엔지니어의 교차 검토 후 입력하신 휴대폰으로 문자 회신드립니다.</p>
+  </header>
+
+  <main class="container">
+    <form id="supportForm" novalidate>
+      <div id="errorBox" class="error-msg"></div>
+
+      <!-- 1. 접수자 정보 -->
+      <section class="card">
+        <div class="section-title">
+          <span class="section-num">1</span>
+          <span>접수자 정보</span>
+        </div>
+        <div class="field">
+          <label for="company">업체명 <span class="req">*</span></label>
+          <input type="text" id="company" name="company" placeholder="예: ○○소방점검" maxlength="40" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">담당자 성함 <span class="req">*</span></label>
+            <input type="text" id="name" name="name" placeholder="예: 홍길동" maxlength="20" required />
+          </div>
+          <div class="field">
+            <label for="phone">회신받을 휴대폰 번호 <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" maxlength="13" inputmode="numeric" required />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 현장 기본 정보 (선택) -->
+      <section class="card">
+        <div class="section-title">
+          <span class="section-num">2</span>
+          <span>현장 기본 정보</span>
+          <span class="tag-opt">선택 입력</span>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="buildingType">건축물 용도·규모</label>
+            <input type="text" id="buildingType" name="buildingType" placeholder="예: 근린생활시설 5층" maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="buildYear">허가·준공 연도</label>
+            <input type="text" id="buildYear" name="buildYear" placeholder="예: 2012년 준공" maxlength="30" />
+          </div>
+        </div>
+        <p class="helper">용도·규모와 준공 연도를 적어주시면 법령 소급 여부 검토가 훨씬 정확해집니다.</p>
+      </section>
+
+      <!-- 3. 현장 문제 상세 -->
+      <section class="card">
+        <div class="section-title">
+          <span class="section-num">3</span>
+          <span>현장 문제 상세</span>
+        </div>
+        <div class="field">
+          <label for="situation">현재 현장 상황 <span class="req">*</span></label>
+          <textarea id="situation" name="situation" placeholder="현장에서 확인된 설비 상태, 수신기·감지기 증상, 구조 변경 등 문제 상황을 적어주세요." required></textarea>
+        </div>
+        <div class="field">
+          <label for="question">궁금한 점 (확인 요청 사항) <span class="req">*</span></label>
+          <textarea id="question" name="question" placeholder="법적 기준, 소급 적용 여부, 자체점검 지적 판정 등 확인이 필요한 핵심 질문을 적어주세요." required></textarea>
+        </div>
+      </section>
+
+      <!-- 4. 동의 및 면책 확인 -->
+      <section class="card">
+        <div class="section-title">
+          <span class="section-num">4</span>
+          <span>필수 확인 및 동의</span>
+        </div>
+        <label class="agree-item">
+          <input type="checkbox" id="agreePrivacy" required />
+          <span class="agree-text">
+            <strong>[필수] 개인정보 수집·이용 동의</strong>
+            입력하신 업체명, 성함, 휴대폰 번호는 현장 기술지원 검토 결과 회신 및 상담 안내 목적으로만 사용됩니다.
+          </span>
+        </label>
+        <label class="agree-item">
+          <input type="checkbox" id="agreeDisclaimer" required />
+          <span class="agree-text">
+            <strong>[필수] 기술 자문 면책 고지 확인</strong>
+            회신드리는 검토 의견은 현장 실무 참고용 기술 자문이며, 관할 소방서의 공식 유권해석이나 법적 책임을 대체하지 않습니다.
+          </span>
+        </label>
+      </section>
+
+      <button type="submit" id="submitBtn" class="btn-submit">기술지원 접수하기</button>
+    </form>
+
+    <!-- 접수 완료 화면 -->
+    <section id="completeCard" class="card complete-card">
+      <div class="check-circle">✓</div>
+      <h2>기술지원 접수가 완료되었습니다</h2>
+      <p>
+        접수하신 현장 문제를 퍼드 소방 AI 및 엔지니어가 교차 검토한 뒤<br />
+        입력하신 휴대폰 번호로 문자 회신드리겠습니다.
+      </p>
+      <div class="link-group">
+        <a href="https://blog.naver.com/ferd1229" target="_blank" rel="noopener" class="btn-link btn-link-primary">퍼드 소방연구소 블로그 바로가기</a>
+        <a href="https://ferd.co.kr" target="_blank" rel="noopener" class="btn-link btn-link-secondary">정부 질의회신 무료 통합검색 바로가기</a>
+      </div>
+      <button type="button" id="resetBtn" class="btn-reset">다른 현장 문제 추가 접수하기</button>
+    </section>
+
+    <footer class="footer">
+      대구 본사 · 퍼드(FERD) | ferd.co.kr | 010-9377-8936
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // [설정 필요 1] Firebase 콘솔에서 발급받은 설정값을 아래에 붙여넣으세요.
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyAle6LV0A4AI-pvE2FRnbXjZq6HbgusC5U",
+      authDomain: "ferd-support.firebaseapp.com",
+      projectId: "ferd-support",
+      storageBucket: "ferd-support.firebasestorage.app",
+      messagingSenderId: "95875580123",
+      appId: "1:95875580123:web:389dbf674862aefe280cfe"
+    };
+
+    // =========================================================================
+    // [설정 필요 2] 신규 SMS 알림 서버 주소 (IIS/프록시 연결 주소)
+    // =========================================================================
+    const SMS_ALERT_URL = "https://ferdocr.co.kr/support/alert";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("supportForm");
+    const errorBox = document.getElementById("errorBox");
+    const submitBtn = document.getElementById("submitBtn");
+    const completeCard = document.getElementById("completeCard");
+    const resetBtn = document.getElementById("resetBtn");
+    const phoneInput = document.getElementById("phone");
+
+    // 휴대폰 번호 자동 하이픈 처리
+    phoneInput.addEventListener("input", (e) => {
+      const digits = e.target.value.replace(/[^0-9]/g, "").slice(0, 11);
+      if (digits.length < 4) {
+        e.target.value = digits;
+      } else if (digits.length < 8) {
+        e.target.value = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+      } else {
+        e.target.value = `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+      }
+    });
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+      errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function hideError() {
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const company = document.getElementById("company").value.trim();
+      const name = document.getElementById("name").value.trim();
+      const phone = phoneInput.value.trim();
+      const buildingType = document.getElementById("buildingType").value.trim();
+      const buildYear = document.getElementById("buildYear").value.trim();
+      const situation = document.getElementById("situation").value.trim();
+      const question = document.getElementById("question").value.trim();
+      const agreePrivacy = document.getElementById("agreePrivacy").checked;
+      const agreeDisclaimer = document.getElementById("agreeDisclaimer").checked;
+
+      if (!company) return showError("업체명을 입력해 주세요.");
+      if (!name) return showError("담당자 성함을 입력해 주세요.");
+      const phoneDigits = phone.replace(/[^0-9]/g, "");
+      if (phoneDigits.length < 10) return showError("회신받을 휴대폰 번호를 정확히 입력해 주세요.");
+      if (!situation) return showError("현재 현장 상황을 입력해 주세요.");
+      if (!question) return showError("궁금한 점(확인 요청 사항)을 입력해 주세요.");
+      if (!agreePrivacy) return showError("개인정보 수집·이용에 동의해 주세요.");
+      if (!agreeDisclaimer) return showError("기술 자문 면책 고지 사항을 확인해 주세요.");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "접수 처리 중...";
+
+      try {
+        // 1단계: Firebase Firestore 저장 (초기 상태: 대기중)
+        await addDoc(collection(db, "support_requests"), {
+          company,
+          name,
+          phone,
+          buildingType,
+          buildYear,
+          situation,
+          question,
+          status: "대기중",
+          replyMemo: "",
+          createdAt: serverTimestamp(),
+          repliedAt: null
+        });
+
+        // 2단계: 신규 SMS 서버로 관리자 알림 트리거 발송 (실패해도 접수 완료는 유지)
+        try {
+          await fetch(SMS_ALERT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ company, name })
+          });
+        } catch (smsErr) {
+          console.warn("SMS 알림 트리거 호출 오류:", smsErr);
+        }
+
+        // 3단계: 접수 완료 화면 전환
+        form.style.display = "none";
+        completeCard.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("접수 저장 오류:", err);
+        showError("접수 저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "기술지원 접수하기";
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      hideError();
+      completeCard.style.display = "none";
+      form.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
