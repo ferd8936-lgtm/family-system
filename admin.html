@@ -7,13 +7,13 @@
   <style>
     @font-face {
       font-family: 'NEXON Lv2 Gothic';
-      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON Lv2 Gothic OTF.woff') format('woff');
+      src: url('./NexonLv2Gothic.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
     }
     @font-face {
       font-family: 'NEXON Lv2 Gothic';
-      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON Lv2 Gothic OTF Bold.woff') format('woff');
+      src: url('./NexonLv2Gothic.ttf') format('truetype');
       font-weight: 700;
       font-style: normal;
     }
@@ -43,6 +43,7 @@
       font-family: 'NEXON Lv2 Gothic', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
       background-color: var(--bg);
       color: var(--text);
+      font-size: 18px;
       line-height: 1.5;
     }
 
@@ -57,31 +58,31 @@
 
     .login-box {
       width: 100%;
-      max-width: 360px;
+      max-width: 390px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 30px 24px;
+      padding: 32px 24px;
       box-shadow: 0 8px 24px rgba(15, 39, 68, 0.08);
       text-align: center;
     }
 
     .login-box h1 {
-      font-size: 19px;
+      font-size: 25px;
       color: var(--navy);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .login-box p {
-      font-size: 13px;
+      font-size: 17px;
       color: var(--muted);
       margin-bottom: 20px;
     }
 
     .login-input {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 16px;
+      padding: 13px 14px;
+      font-size: 21px;
       text-align: center;
       letter-spacing: 3px;
       border: 1px solid var(--border);
@@ -97,12 +98,12 @@
 
     .login-btn {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       background: var(--navy);
       color: #FFFFFF;
       border: none;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 20px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -110,9 +111,9 @@
 
     .login-err {
       color: #C92A2A;
-      font-size: 12.5px;
+      font-size: 16px;
       margin-top: 10px;
-      min-height: 18px;
+      min-height: 22px;
     }
 
     /* 관리자 메인 화면 */
@@ -128,13 +129,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
     .topbar h1 {
-      font-size: 16px;
+      font-size: 21px;
       font-weight: 700;
     }
 
@@ -144,13 +147,24 @@
       gap: 8px;
     }
 
+    .sms-balance-pill {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFE066;
+      border: 1px solid rgba(255, 224, 102, 0.45);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .btn-top {
       background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 8px;
       padding: 6px 11px;
-      font-size: 12px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -187,14 +201,14 @@
     }
 
     .filter-label {
-      font-size: 12px;
+      font-size: 16px;
       color: var(--muted);
       font-weight: 700;
       margin-bottom: 4px;
     }
 
     .filter-count {
-      font-size: 20px;
+      font-size: 26px;
       font-weight: 700;
       color: var(--navy);
     }
@@ -204,8 +218,8 @@
 
     .search-box {
       width: 100%;
-      padding: 11px 14px;
-      font-size: 14px;
+      padding: 12px 14px;
+      font-size: 18px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #FFFFFF;
@@ -229,7 +243,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 15px 16px;
       cursor: pointer;
       transition: transform 0.08s, border-color 0.15s;
     }
@@ -243,14 +257,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .badge {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 15px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
@@ -267,19 +281,30 @@
     }
 
     .item-date {
-      font-size: 12px;
+      font-size: 16px;
       color: var(--muted);
     }
 
+    .item-no {
+      display: inline-block;
+      background: #E8EEF5;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
     .item-who {
-      font-size: 15px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .item-preview {
-      font-size: 13px;
+      font-size: 17px;
       color: #465362;
       white-space: nowrap;
       overflow: hidden;
@@ -293,7 +318,7 @@
       padding: 40px 20px;
       text-align: center;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 18px;
     }
 
     /* 상세 페이지 */
@@ -308,9 +333,9 @@
       background: #FFFFFF;
       border: 1px solid var(--border);
       color: var(--navy);
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
       margin-bottom: 14px;
@@ -336,7 +361,7 @@
     }
 
     .detail-title {
-      font-size: 17px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--navy);
     }
@@ -345,7 +370,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      font-size: 13px;
+      font-size: 17px;
       margin-bottom: 14px;
     }
 
@@ -358,13 +383,13 @@
     .meta-item {
       background: #F7F9FC;
       border-radius: 8px;
-      padding: 9px 11px;
+      padding: 10px 12px;
     }
 
     .meta-label {
-      font-size: 11.5px;
+      font-size: 15px;
       color: var(--muted);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .meta-val {
@@ -380,10 +405,10 @@
 
     .btn-act {
       flex: 1;
-      min-width: 130px;
-      padding: 10px 12px;
+      min-width: 140px;
+      padding: 11px 13px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 17px;
       font-weight: 700;
       text-align: center;
       text-decoration: none;
@@ -402,12 +427,12 @@
 
     .btn-act-nlm {
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px 16px;
       background: #1B4F91;
       color: #FFFFFF;
       border: none;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -423,7 +448,7 @@
     }
 
     .content-label {
-      font-size: 12.5px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 6px;
@@ -433,8 +458,8 @@
       background: #FAFBFC;
       border: 1px solid #E5EBF2;
       border-radius: 10px;
-      padding: 12px 13px;
-      font-size: 14px;
+      padding: 13px 14px;
+      font-size: 18px;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -447,9 +472,9 @@
     }
 
     .btn-status {
-      padding: 11px;
+      padding: 12px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -472,9 +497,9 @@
 
     .memo-area {
       width: 100%;
-      min-height: 120px;
+      min-height: 130px;
       padding: 12px;
-      font-size: 14px;
+      font-size: 18px;
       font-family: inherit;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -489,12 +514,12 @@
 
     .btn-save-memo {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       background: var(--navy);
       color: #FFFFFF;
       border: none;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -503,12 +528,12 @@
     .btn-delete {
       margin-top: 12px;
       width: 100%;
-      padding: 10px;
+      padding: 11px;
       background: #FFFFFF;
       color: #C92A2A;
       border: 1px solid #F5C2C7;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -521,9 +546,9 @@
       transform: translateX(-50%);
       background: rgba(15, 39, 68, 0.94);
       color: #FFFFFF;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 17px;
       font-weight: 700;
       display: none;
       z-index: 100;
@@ -550,6 +575,7 @@
     <header class="topbar">
       <h1>퍼드(FERD) 현장 기술지원 관리</h1>
       <div class="topbar-right">
+        <span id="smsBalanceBadge" class="sms-balance-pill" title="클릭 시 잔여건수 새로고침">잔여 문자: 조회중</span>
         <button type="button" id="logoutBtn" class="btn-top">로그아웃</button>
       </div>
     </header>
@@ -666,6 +692,7 @@
     // 비밀번호 SHA-256 해시 (원본 비밀번호가 코드에 노출되지 않도록 해시 비교)
     const ADMIN_HASH = "f4442fad6eee0400eb732009e3b554ad642f743632f1b2df15d5e28b2936e2be";
     const SESSION_KEY = "ferd_support_admin_auth";
+    const SMS_BALANCE_URL = "https://ferdocr.co.kr/support/balance";
 
     // HTTPS / 로컬 파일 환경 모두 동작하는 경량 SHA-256 구현
     function sha256(ascii) {
@@ -774,9 +801,30 @@
         .replace(/"/g, "&quot;");
     }
 
+    async function loadSmsBalance() {
+      const badge = document.getElementById("smsBalanceBadge");
+      if (!badge) return;
+      badge.textContent = "잔여 문자: 조회중...";
+      try {
+        const res = await fetch(SMS_BALANCE_URL, { method: "GET" });
+        const data = await res.json();
+        if (data && data.success) {
+          badge.textContent = `잔여 문자: ${Number(data.balance).toLocaleString()}건`;
+        } else {
+          badge.textContent = "잔여 문자: 조회실패";
+        }
+      } catch (err) {
+        console.error("SMS 잔여건수 조회 오류:", err);
+        badge.textContent = "잔여 문자: 연결오류";
+      }
+    }
+
+    document.getElementById("smsBalanceBadge").addEventListener("click", loadSmsBalance);
+
     function startApp() {
       loginWrap.style.display = "none";
       adminApp.style.display = "block";
+      loadSmsBalance();
 
       if (unsubscribe) unsubscribe();
       const q = query(collection(db, "support_requests"), orderBy("createdAt", "desc"));
@@ -823,13 +871,14 @@
         const badgeClass = isDone ? "badge-done" : "badge-wait";
         const badgeText = isDone ? "회신완료" : "대기중";
         const firstLine = (item.situation || "").split("\n")[0];
+        const seqNo = allItems.length - allItems.indexOf(item);
         return `
           <div class="list-item" data-id="${item.id}">
             <div class="list-item-top">
               <span class="badge ${badgeClass}">${badgeText}</span>
               <span class="item-date">${formatDate(item.createdAt)}</span>
             </div>
-            <div class="item-who">${escapeHtml(item.company)} · ${escapeHtml(item.name)}</div>
+            <div class="item-who"><span class="item-no">No.${seqNo}</span>${escapeHtml(item.company)} · ${escapeHtml(item.name)}</div>
             <div class="item-preview">${escapeHtml(firstLine)}</div>
           </div>
         `;
@@ -859,7 +908,8 @@
 
     function renderDetail(item) {
       const isDone = item.status === "회신완료";
-      document.getElementById("dWho").textContent = `${item.company || "-"} · ${item.name || "-"}`;
+      const seqNo = allItems.length - allItems.indexOf(item);
+      document.getElementById("dWho").textContent = `No.${seqNo} | ${item.company || "-"} · ${item.name || "-"}`;
       const dBadge = document.getElementById("dBadge");
       dBadge.textContent = isDone ? "회신완료" : "대기중";
       dBadge.className = `badge ${isDone ? "badge-done" : "badge-wait"}`;
@@ -977,7 +1027,7 @@ ${item.question || ""}
       e.preventDefault();
       const inputHash = sha256(pwdInput.value.trim());
       if (inputHash === ADMIN_HASH) {
-        sessionStorage.setItem(SESSION_KEY, ADMIN_HASH);
+        localStorage.setItem(SESSION_KEY, ADMIN_HASH);
         loginErr.textContent = "";
         pwdInput.value = "";
         startApp();
@@ -988,14 +1038,14 @@ ${item.question || ""}
     });
 
     logoutBtn.addEventListener("click", () => {
-      sessionStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(SESSION_KEY);
       if (unsubscribe) unsubscribe();
       adminApp.style.display = "none";
       loginWrap.style.display = "flex";
     });
 
-    // 새로고침 시 세션 유지
-    if (sessionStorage.getItem(SESSION_KEY) === ADMIN_HASH) {
+    // 다음 접속 시 자동 로그인 유지
+    if (localStorage.getItem(SESSION_KEY) === ADMIN_HASH) {
       startApp();
     }
   </script>
