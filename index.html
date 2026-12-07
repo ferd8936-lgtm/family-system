@@ -7,15 +7,19 @@
   <style>
     @font-face {
       font-family: 'NEXON Lv2 Gothic';
-      src: url('./NexonLv2Gothic.ttf') format('truetype');
+      src: url('./NexonLv2Gothic.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON%20Lv2%20Gothic%20OTF.woff') format('woff');
       font-weight: normal;
       font-style: normal;
+      font-display: swap;
     }
     @font-face {
       font-family: 'NEXON Lv2 Gothic';
-      src: url('./NexonLv2Gothic.ttf') format('truetype');
+      src: url('./NexonLv2Gothic.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON%20Lv2%20Gothic%20OTF%20Bold.woff') format('woff');
       font-weight: 700;
       font-style: normal;
+      font-display: swap;
     }
 
     :root {
@@ -25,8 +29,8 @@
       --bg: #F2F4F7;
       --card: #FFFFFF;
       --border: #D9E0E8;
-      --text: #1B2430;
-      --muted: #5A6778;
+      --text: #000000;
+      --muted: #000000;
       --primary-btn: #163A5F;
       --primary-btn-hover: #0F2744;
     }
@@ -46,8 +50,16 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    input,
+    textarea,
+    button,
+    select,
+    ::placeholder {
+      font-family: 'NEXON Lv2 Gothic', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    }
+
     .header {
-      background: linear-gradient(135deg, var(--navy) 0%, #1B3B63 100%);
+      background: linear-gradient(135deg, #991B1B 0%, #C92A2A 100%);
       color: #FFFFFF;
       padding: 26px 20px 24px;
       text-align: center;
@@ -74,7 +86,7 @@
 
     .header p {
       font-size: 17px;
-      color: #D7E2EE;
+      color: #FFFFFF;
       max-width: 440px;
       margin: 0 auto;
     }
@@ -100,7 +112,7 @@
       gap: 8px;
       font-size: 20px;
       font-weight: 700;
-      color: var(--navy);
+      color: #000000;
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid #EEF2F6;
@@ -113,7 +125,7 @@
       width: 28px;
       height: 28px;
       border-radius: 6px;
-      background: var(--navy);
+      background: #B91C1C;
       color: #FFFFFF;
       font-size: 16px;
       font-weight: 700;
@@ -154,7 +166,7 @@
       display: block;
       font-size: 17px;
       font-weight: 700;
-      color: #2B3645;
+      color: #000000;
       margin-bottom: 6px;
     }
 
@@ -205,6 +217,8 @@
       border: 1px solid #E4EBF2;
       border-radius: 10px;
       margin-bottom: 10px;
+      font-weight: normal;
+      color: #000000;
       cursor: pointer;
     }
 
@@ -223,12 +237,14 @@
 
     .agree-text {
       font-size: 16px;
-      color: #324052;
+      font-weight: normal;
+      color: #000000;
       line-height: 1.5;
     }
 
     .agree-text strong {
-      color: var(--navy);
+      font-weight: normal;
+      color: #000000;
       display: block;
       margin-bottom: 2px;
     }
@@ -297,7 +313,7 @@
 
     .complete-card h2 {
       font-size: 26px;
-      color: var(--navy);
+      color: #000000;
       margin-bottom: 10px;
     }
 
@@ -334,7 +350,7 @@
 
     .btn-link-secondary {
       background: #EEF2F6;
-      color: var(--navy);
+      color: #000000;
       border: 1px solid #D5DEE8;
     }
 
@@ -352,7 +368,7 @@
     .footer {
       text-align: center;
       font-size: 16px;
-      color: #7B8794;
+      color: #000000;
       margin-top: 10px;
     }
   </style>
@@ -456,7 +472,7 @@
     </section>
 
     <footer class="footer">
-      대구 본사 · 퍼드(FERD) | ferd.co.kr | 010-9377-8936
+      퍼드(FERD) | ferd.co.kr | 010-9377-8936
     </footer>
   </main>
 
